@@ -1,0 +1,956 @@
+{
+  "version": "2.0",
+  "paperReference": "Cai, A., YeckehZaare, I., Sun, S., Charisi, V., Wang, X., Imran, A., Laubacher, R., Prakash, A., & Malone, T. W. (2026). Where can AI be used? Insights from a deep ontology of work activities. MIT Center for Collective Intelligence. arXiv:2603.20619v1.",
+  "schema": {
+    "_comment": "Field reference. See README for full documentation.",
+    "activity": {
+      "id": "string — unique identifier (7-char base36)",
+      "phase": "string — must match one of workflow.phases",
+      "activity": "string — verb-object pair per paper Section 6.2.1 atomicity principle",
+      "description": "string — one-line description",
+      "parent": "string — must match one of taxonomy keys",
+      "applicability": "enum: none | emerging | available | commoditized",
+      "mode": "enum: human | augmentation | either | automation",
+      "inherited": "object — { applicability: bool, mode: bool, riskTypes: bool } — when true, the corresponding field is inherited from parent generic",
+      "riskTypes": "array of { type, severity } — see riskTypeValues / severityValues",
+      "opportunityType": "enum: none | technical | economic | unrecognized — per paper Section 3.1",
+      "action": "enum: human | monitor | pilot | adopt | build",
+      "rationale": "string — free text",
+      "evidence": "array of strings — names of AI tools that perform this activity",
+      "prerequisites": "array of activity IDs",
+      "usingAI": "boolean — is the team currently using AI for this activity?",
+      "notes": "string — free text"
+    },
+    "generic": {
+      "id": "string — key in taxonomy",
+      "name": "string — display name",
+      "domain": "enum: Think | Do | Interact (paper Section 2.1)",
+      "subdomain": "string — Create information / Modify information / Transfer information / Decide / Investigate / Delegate / etc.",
+      "applicability": "enum: none | emerging | available | commoditized — inherited by children",
+      "mode": "enum: human | augmentation | either | automation — inherited by children",
+      "riskTypes": "array of { type, severity } — inherited by children",
+      "note": "string (optional) — context about this generic"
+    },
+    "scenario": {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "overrides": "object — { genericId: { applicability: enum } } — applied to taxonomy at runtime"
+    },
+    "applicabilityValues": [
+      "none",
+      "emerging",
+      "available",
+      "commoditized"
+    ],
+    "modeValues": [
+      "human",
+      "augmentation",
+      "either",
+      "automation"
+    ],
+    "actionValues": [
+      "human",
+      "monitor",
+      "pilot",
+      "adopt",
+      "build"
+    ],
+    "opportunityValues": [
+      "none",
+      "technical",
+      "economic",
+      "unrecognized"
+    ],
+    "severityValues": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "riskTypeValues": [
+      "misinformation",
+      "dangerous-knowledge",
+      "undisclosed-influence",
+      "accountability",
+      "brand-voice",
+      "rights-clearance",
+      "privacy"
+    ]
+  },
+  "exportedAt": "2026-05-22T14:23:51.414099+00:00",
+  "activeWorkflow": "newsletter",
+  "activeScenario": "baseline",
+  "taxonomy": {
+    "write": {
+      "id": "write",
+      "name": "Write",
+      "domain": "Think",
+      "subdomain": "Create information",
+      "applicability": "commoditized",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "brand-voice",
+          "severity": "medium"
+        },
+        {
+          "type": "misinformation",
+          "severity": "medium"
+        }
+      ],
+      "note": "High-density AI category per Section 2.2.1 (36% of all AI apps target Create information)."
+    },
+    "generate-visual": {
+      "id": "generate-visual",
+      "name": "Generate visual",
+      "domain": "Think",
+      "subdomain": "Create information",
+      "applicability": "available",
+      "mode": "automation",
+      "riskTypes": [
+        {
+          "type": "rights-clearance",
+          "severity": "high"
+        },
+        {
+          "type": "misinformation",
+          "severity": "medium"
+        }
+      ],
+      "note": "Image gen is mature; video gen is the canonical \"applicability shift\" scenario in Section 3.3."
+    },
+    "design-layout": {
+      "id": "design-layout",
+      "name": "Design layout",
+      "domain": "Think",
+      "subdomain": "Create information",
+      "applicability": "emerging",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "brand-voice",
+          "severity": "low"
+        }
+      ]
+    },
+    "edit": {
+      "id": "edit",
+      "name": "Edit",
+      "domain": "Think",
+      "subdomain": "Modify information",
+      "applicability": "available",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "brand-voice",
+          "severity": "medium"
+        }
+      ]
+    },
+    "summarize": {
+      "id": "summarize",
+      "name": "Summarize",
+      "domain": "Think",
+      "subdomain": "Modify information",
+      "applicability": "available",
+      "mode": "augmentation",
+      "riskTypes": []
+    },
+    "customize": {
+      "id": "customize",
+      "name": "Customize",
+      "domain": "Think",
+      "subdomain": "Modify information",
+      "applicability": "available",
+      "mode": "automation",
+      "riskTypes": [
+        {
+          "type": "privacy",
+          "severity": "medium"
+        }
+      ]
+    },
+    "schedule-transmission": {
+      "id": "schedule-transmission",
+      "name": "Schedule transmission",
+      "domain": "Think",
+      "subdomain": "Transfer information",
+      "applicability": "commoditized",
+      "mode": "automation",
+      "riskTypes": []
+    },
+    "select-topic": {
+      "id": "select-topic",
+      "name": "Select topic",
+      "domain": "Think",
+      "subdomain": "Decide",
+      "applicability": "emerging",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "brand-voice",
+          "severity": "medium"
+        }
+      ]
+    },
+    "select-visual": {
+      "id": "select-visual",
+      "name": "Select visual",
+      "domain": "Think",
+      "subdomain": "Decide",
+      "applicability": "available",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "rights-clearance",
+          "severity": "medium"
+        }
+      ]
+    },
+    "categorize-audience": {
+      "id": "categorize-audience",
+      "name": "Categorize audience",
+      "domain": "Think",
+      "subdomain": "Decide",
+      "applicability": "available",
+      "mode": "automation",
+      "riskTypes": [
+        {
+          "type": "privacy",
+          "severity": "medium"
+        }
+      ]
+    },
+    "recommend-action": {
+      "id": "recommend-action",
+      "name": "Recommend action",
+      "domain": "Think",
+      "subdomain": "Decide",
+      "applicability": "emerging",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "accountability",
+          "severity": "medium"
+        }
+      ],
+      "note": "Section 3.2 names Decide as one of four key risk-bearing parent activities."
+    },
+    "research": {
+      "id": "research",
+      "name": "Research",
+      "domain": "Think",
+      "subdomain": "Investigate",
+      "applicability": "available",
+      "mode": "augmentation",
+      "riskTypes": [
+        {
+          "type": "misinformation",
+          "severity": "high"
+        }
+      ]
+    },
+    "monitor-metrics": {
+      "id": "monitor-metrics",
+      "name": "Monitor metrics",
+      "domain": "Think",
+      "subdomain": "Investigate",
+      "applicability": "commoditized",
+      "mode": "automation",
+      "riskTypes": []
+    },
+    "delegate": {
+      "id": "delegate",
+      "name": "Delegate",
+      "domain": "Interact",
+      "subdomain": "Delegate",
+      "applicability": "none",
+      "mode": "human",
+      "riskTypes": []
+    }
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "name": "Today's capabilities",
+      "description": "Current AI capabilities as of 2026. Reflects per-activity applicability ratings derived from the paper's Section 2.2 maps and editorial-tool evidence base.",
+      "overrides": {}
+    },
+    {
+      "id": "reliable-video",
+      "name": "What if reliable AI video arrived?",
+      "description": "Hypothetical: broadcast-quality AI video from text becomes commoditized. Per Section 3.3, walking the activity tree shows downstream effects across all \"Generate visual\" descendants.",
+      "overrides": {
+        "generate-visual": {
+          "applicability": "commoditized"
+        }
+      }
+    },
+    {
+      "id": "mature-factcheck",
+      "name": "What if AI fact-checking matured?",
+      "description": "Hypothetical: AI fact-checking moves from emerging to commoditized. Affects all Edit-descendant activities that currently inherit defaults.",
+      "overrides": {
+        "edit": {
+          "applicability": "commoditized"
+        }
+      }
+    },
+    {
+      "id": "editorial-judgment",
+      "name": "What if AI handled editorial judgment?",
+      "description": "Hypothetical: AI systems mature on the Decide branch — topic selection and next-step recommendations both move to available. Triggers accountability questions per Section 3.2.",
+      "overrides": {
+        "select-topic": {
+          "applicability": "available"
+        },
+        "recommend-action": {
+          "applicability": "available"
+        }
+      }
+    }
+  ],
+  "workflows": {
+    "newsletter": {
+      "id": "newsletter",
+      "name": "Newsletter",
+      "phases": [
+        "Planning",
+        "Writing",
+        "Editing",
+        "Design",
+        "Distribution",
+        "Analytics"
+      ],
+      "activities": [
+        {
+          "id": "sxzkq7g",
+          "phase": "Planning",
+          "activity": "Select issue topics",
+          "description": "Decide what subjects/themes the issue will cover",
+          "parent": "select-topic",
+          "applicability": "emerging",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "medium"
+            },
+            {
+              "type": "undisclosed-influence",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "technical",
+          "action": "pilot",
+          "rationale": "AI trend tools surface ideas but editorial judgment drives final selection. Brand-voice risk: AI may surface high-traffic topics that don't match mission.",
+          "evidence": [
+            "Exploding Topics",
+            "BuzzSumo Content Insights",
+            "Glimpse"
+          ],
+          "prerequisites": [],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "qyjgzvb",
+          "phase": "Planning",
+          "activity": "Assign content",
+          "description": "Distribute articles and tasks to writers/contributors",
+          "parent": "delegate",
+          "applicability": "none",
+          "mode": "human",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [],
+          "opportunityType": "technical",
+          "action": "human",
+          "rationale": "Requires knowledge of contributor strengths, workload, and relationships. Sits in Interact > Delegate per paper taxonomy.",
+          "evidence": [],
+          "prerequisites": [
+            "sxzkq7g"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "1lyuevq",
+          "phase": "Writing",
+          "activity": "Research topic",
+          "description": "Gather facts, sources, and background for an article",
+          "parent": "research",
+          "applicability": "available",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [
+            {
+              "type": "misinformation",
+              "severity": "high"
+            }
+          ],
+          "opportunityType": "economic",
+          "action": "pilot",
+          "rationale": "AI research tools exist but hallucination risk is real — verify all AI-sourced facts. Economic opportunity per Section 3.1: tools exist but accuracy needs additional verification layer.",
+          "evidence": [
+            "Perplexity",
+            "Elicit",
+            "Claude (web search)",
+            "Consensus"
+          ],
+          "prerequisites": [
+            "qyjgzvb"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "tzlf6ya",
+          "phase": "Writing",
+          "activity": "Draft article body",
+          "description": "Write the main narrative or feature content",
+          "parent": "write",
+          "applicability": "commoditized",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "medium"
+            },
+            {
+              "type": "misinformation",
+              "severity": "medium"
+            }
+          ],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "Strong AI drafting tools widely available; human editing of voice and accuracy still essential. Sits in the densest AI-applicability zone per Section 2.2.1.",
+          "evidence": [
+            "Claude Opus",
+            "GPT-5",
+            "Jasper",
+            "Lex.page"
+          ],
+          "prerequisites": [
+            "1lyuevq"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "2z8j8hr",
+          "phase": "Writing",
+          "activity": "Write subject line",
+          "description": "Craft the email subject line",
+          "parent": "write",
+          "applicability": "commoditized",
+          "mode": "either",
+          "inherited": {
+            "applicability": true,
+            "mode": false,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "Multiple A/B testing and AI copy tools available; low risk, high speed gain. Override on mode: pure automation is acceptable here.",
+          "evidence": [
+            "Phrasee",
+            "Persado",
+            "Mailchimp Subject Line Helper",
+            "Claude/GPT"
+          ],
+          "prerequisites": [
+            "tzlf6ya"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "ftivybz",
+          "phase": "Writing",
+          "activity": "Write preview text",
+          "description": "Write the snippet shown in email clients before open",
+          "parent": "write",
+          "applicability": "commoditized",
+          "mode": "either",
+          "inherited": {
+            "applicability": true,
+            "mode": false,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "Same tooling as subject lines; quick win with minimal editorial consequence.",
+          "evidence": [
+            "Phrasee",
+            "Claude/GPT"
+          ],
+          "prerequisites": [
+            "tzlf6ya"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "6s31mba",
+          "phase": "Editing",
+          "activity": "Substantive edit",
+          "description": "Review structure, argument, and overall clarity of drafts",
+          "parent": "edit",
+          "applicability": "available",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "medium"
+            },
+            {
+              "type": "accountability",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "economic",
+          "action": "pilot",
+          "rationale": "AI editing tools can flag issues but cannot replace editorial judgment on voice and mission fit.",
+          "evidence": [
+            "Claude Opus",
+            "GPT-5",
+            "Hemingway Editor"
+          ],
+          "prerequisites": [
+            "tzlf6ya"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "0agit71",
+          "phase": "Editing",
+          "activity": "Proofread / line edit",
+          "description": "Check grammar, spelling, punctuation, and style guide compliance",
+          "parent": "edit",
+          "applicability": "commoditized",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": false,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "Highest-confidence AI editorial task — accuracy is high and errors are catchable. Overrides Edit parent (available) because this specific sub-activity is mature.",
+          "evidence": [
+            "Grammarly",
+            "ProWritingAid",
+            "LanguageTool"
+          ],
+          "prerequisites": [
+            "6s31mba"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "usqcgx7",
+          "phase": "Editing",
+          "activity": "Fact-check claims",
+          "description": "Verify factual statements, figures, and attributions",
+          "parent": "edit",
+          "applicability": "emerging",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": false,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "misinformation",
+              "severity": "high"
+            },
+            {
+              "type": "accountability",
+              "severity": "medium"
+            }
+          ],
+          "opportunityType": "technical",
+          "action": "human",
+          "rationale": "AI fact-checking tools are early-stage; hallucination risk makes this human-owned until tools mature. Overrides Edit parent (available) downward — this is the platypus case from Section 2.1.",
+          "evidence": [
+            "Originality.ai (limited)",
+            "Factiverse (early-stage)",
+            "Manual verification still required"
+          ],
+          "prerequisites": [
+            "tzlf6ya"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "1mykqgs",
+          "phase": "Design",
+          "activity": "Source images",
+          "description": "Find, license, or select images for articles",
+          "parent": "select-visual",
+          "applicability": "available",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [
+            {
+              "type": "rights-clearance",
+              "severity": "medium"
+            },
+            {
+              "type": "brand-voice",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "economic",
+          "action": "pilot",
+          "rationale": "AI image search and stock tools help, but rights clearance and brand fit need human review.",
+          "evidence": [
+            "Getty AI search",
+            "Unsplash visual search",
+            "Adobe Stock AI"
+          ],
+          "prerequisites": [
+            "1lyuevq"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "0rsluuz",
+          "phase": "Design",
+          "activity": "Generate images",
+          "description": "Create original images using AI image generation",
+          "parent": "generate-visual",
+          "applicability": "available",
+          "mode": "automation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "rights-clearance",
+              "severity": "high"
+            },
+            {
+              "type": "misinformation",
+              "severity": "medium"
+            },
+            {
+              "type": "brand-voice",
+              "severity": "medium"
+            }
+          ],
+          "opportunityType": "economic",
+          "action": "pilot",
+          "rationale": "Tools capable but brand consistency, copyright provenance, and accuracy require human oversight policy. Highest single-activity risk count in the workflow.",
+          "evidence": [
+            "DALL-E 3",
+            "Midjourney",
+            "Adobe Firefly",
+            "Stable Diffusion"
+          ],
+          "prerequisites": [
+            "1lyuevq"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "x8rhsat",
+          "phase": "Design",
+          "activity": "Layout / template",
+          "description": "Arrange content blocks and visual hierarchy in the email template",
+          "parent": "design-layout",
+          "applicability": "emerging",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [
+            {
+              "type": "brand-voice",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "technical",
+          "action": "monitor",
+          "rationale": "AI layout suggestions exist in some platforms; not yet mature enough for hands-off use.",
+          "evidence": [
+            "Canva Magic Design",
+            "Adobe Express AI"
+          ],
+          "prerequisites": [
+            "tzlf6ya",
+            "1mykqgs"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "ew2upv7",
+          "phase": "Distribution",
+          "activity": "Segment recipient list",
+          "description": "Define audience segments for targeted sends",
+          "parent": "categorize-audience",
+          "applicability": "available",
+          "mode": "automation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "privacy",
+              "severity": "medium"
+            },
+            {
+              "type": "undisclosed-influence",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "economic",
+          "action": "pilot",
+          "rationale": "ESP platforms offer AI segmentation; test with low-stakes segments before full deployment.",
+          "evidence": [
+            "Klaviyo AI Segments",
+            "Mailchimp Predictive Segmentation",
+            "Iterable"
+          ],
+          "prerequisites": [],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "97n0mri",
+          "phase": "Distribution",
+          "activity": "Personalize content",
+          "description": "Customize content blocks or subject lines per recipient segment",
+          "parent": "customize",
+          "applicability": "available",
+          "mode": "automation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "privacy",
+              "severity": "medium"
+            },
+            {
+              "type": "undisclosed-influence",
+              "severity": "medium"
+            },
+            {
+              "type": "brand-voice",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "economic",
+          "action": "pilot",
+          "rationale": "Dynamic content and AI personalization widely available; brand voice consistency is the key risk. Touches both privacy and undisclosed-influence risks from Section 3.2.",
+          "evidence": [
+            "Movable Ink",
+            "Persado",
+            "Iterable",
+            "Mailchimp dynamic content"
+          ],
+          "prerequisites": [
+            "ew2upv7"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "ya3w7bq",
+          "phase": "Distribution",
+          "activity": "Schedule send",
+          "description": "Set optimal send time and trigger delivery",
+          "parent": "schedule-transmission",
+          "applicability": "commoditized",
+          "mode": "automation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "Send-time optimization is standard in most ESPs; no reason not to use it.",
+          "evidence": [
+            "Mailchimp Send Time Optimization",
+            "Klaviyo Smart Send Time",
+            "Most modern ESPs"
+          ],
+          "prerequisites": [
+            "x8rhsat",
+            "97n0mri"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "o9aopyx",
+          "phase": "Analytics",
+          "activity": "Monitor performance",
+          "description": "Track open rates, click rates, unsubscribes in real time",
+          "parent": "monitor-metrics",
+          "applicability": "commoditized",
+          "mode": "automation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "Fully automated in all major ESPs; AI anomaly detection is an emerging add-on.",
+          "evidence": [
+            "Standard in Mailchimp, Klaviyo, Mailerlite, etc."
+          ],
+          "prerequisites": [
+            "ya3w7bq"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "ej2mvmv",
+          "phase": "Analytics",
+          "activity": "Summarize results",
+          "description": "Produce a written summary of issue performance",
+          "parent": "summarize",
+          "applicability": "available",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": false
+          },
+          "riskTypes": [
+            {
+              "type": "accountability",
+              "severity": "low"
+            }
+          ],
+          "opportunityType": "none",
+          "action": "adopt",
+          "rationale": "AI can generate first-draft performance summaries from structured data.",
+          "evidence": [
+            "Claude",
+            "GPT-5",
+            "Tableau Pulse",
+            "ChatGPT data analysis"
+          ],
+          "prerequisites": [
+            "o9aopyx"
+          ],
+          "usingAI": false,
+          "notes": ""
+        },
+        {
+          "id": "nepff8g",
+          "phase": "Analytics",
+          "activity": "Recommend next steps",
+          "description": "Identify what to change based on performance data",
+          "parent": "recommend-action",
+          "applicability": "emerging",
+          "mode": "augmentation",
+          "inherited": {
+            "applicability": true,
+            "mode": true,
+            "riskTypes": true
+          },
+          "riskTypes": [
+            {
+              "type": "accountability",
+              "severity": "medium"
+            }
+          ],
+          "opportunityType": "technical",
+          "action": "pilot",
+          "rationale": "AI recommendations are improving but strategic interpretation benefits from human context. Section 3.2 names Decide as a key accountability risk vector.",
+          "evidence": [
+            "Salesforce Einstein (limited)",
+            "Klaviyo Smart Insights (early)"
+          ],
+          "prerequisites": [
+            "ej2mvmv"
+          ],
+          "usingAI": false,
+          "notes": ""
+        }
+      ]
+    },
+    "magazine": {
+      "id": "magazine",
+      "name": "Magazine",
+      "phases": [
+        "Planning",
+        "Writing",
+        "Editing",
+        "Design",
+        "Distribution",
+        "Analytics"
+      ],
+      "activities": []
+    }
+  }
+}
